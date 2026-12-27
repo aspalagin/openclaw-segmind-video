@@ -1,6 +1,6 @@
 {
   "name": "openclaw-segmind-video",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Segmind Seedance video provider for OpenClaw",
   "type": "module",
   "main": "./index.js",

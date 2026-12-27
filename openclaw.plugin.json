@@ -2,7 +2,7 @@
   "id": "segmind",
   "name": "Segmind Video",
   "description": "Segmind Seedance 2.0 video generation provider",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "activation": {
     "onStartup": false
   },

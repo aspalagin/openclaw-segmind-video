@@ -13,5 +13,6 @@ test("plugin registers with the real OpenClaw SDK without network access", async
   assert.equal(provider.id, "segmind");
   assert.equal(typeof provider.generateVideo, "function");
   assert.equal(provider.isConfigured({ cfg: { plugins: { entries: { segmind: { config: { apiKey: "synthetic-key" } } } } } }), true);
+  assert.equal(await provider.isConfiguredAsync({ cfg: { plugins: { entries: { segmind: { config: { apiKey: "synthetic-key" } } } } } }), true);
   assert.ok(provider.resolveModelCapabilities({ model: "seedance-2.0" }).generate.supportedDurationSeconds.includes(5));
 });

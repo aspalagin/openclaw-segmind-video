@@ -674,6 +674,12 @@ async function readGeneratedVideo({ response, baseUrl, apiKey, maxBytes }) {
   throw new Error("Segmind завершил задачу, но в ответе нет видео, ссылки или base64.");
 }
 
+function isSegmindConfigured({ cfg, agentDir }) {
+  void agentDir;
+  if (hasConfiguredSecretInput(cfg?.plugins?.entries?.segmind?.config?.apiKey)) return true;
+  return Boolean(normalizeOptionalString(process.env.SEGMIND_API_KEY));
+}
+
 function buildSegmindVideoGenerationProvider() {
   return {
     id: PROVIDER_ID,
@@ -681,11 +687,10 @@ function buildSegmindVideoGenerationProvider() {
     defaultModel: DEFAULT_MODEL,
     defaultTimeoutMs: DEFAULT_TIMEOUT_MS,
     models: MODEL_IDS,
-    isConfigured: ({ cfg, agentDir }) => {
-      void agentDir;
-      if (hasConfiguredSecretInput(cfg?.plugins?.entries?.segmind?.config?.apiKey)) return true;
-      return Boolean(normalizeOptionalString(process.env.SEGMIND_API_KEY));
-    },
+    // OpenClaw removes the synchronous check in the first January 2027 stable release;
+    // older hosts only know the synchronous form, so both stay.
+    isConfigured: isSegmindConfigured,
+    isConfiguredAsync: async (ctx) => isSegmindConfigured(ctx),
     capabilities: buildCapabilities(MODEL_CONFIGS[DEFAULT_MODEL]),
     resolveModelCapabilities: ({ model }) => buildCapabilities(resolveModelConfig(model)),
     async generateVideo(req) {
