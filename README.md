@@ -39,7 +39,7 @@ it in `openclaw.json`.
 The plugin is tested with Node.js 20+ and OpenClaw installations that expose
 the `videoGenerationProviders` plugin contract. It does not make network calls
 until `video_generate` is invoked. CI checks registration with the real SDK of
-OpenClaw 2026.11.1, 2026.11.3, 2026.12.3, 2026.12.15 and 2026.12.21 without network requests.
+OpenClaw 2026.11.1, 2026.11.3, 2026.12.3, 2026.12.15, 2026.12.21 and 2026.12.27 without network requests.
 
 ## Configuration
 
